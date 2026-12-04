@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dot 試玩</title>
+<meta name="description" content="Dot 試玩版：每天 5 題，認識手機上常見的符號。">
+<meta name="theme-color" content="#06A35A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dot">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <section class="screen" id="home" aria-labelledby="home-title">
+    <div class="hero">
+      <div class="hero-top">
+        <a class="pill" href="../" aria-label="回到 Dot 介紹網站">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          認識 Dot
+        </a>
+      </div>
+      <h1 id="home-title" class="hero-title">今天 5 題 · 約 1 分鐘</h1>
+      <div class="start-wrap">
+        <span class="ring" aria-hidden="true"></span>
+        <span class="ring r2" aria-hidden="true"></span>
+        <button type="button" class="start" id="startBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14.5-8.5z" fill="currentColor"/></svg>
+          <span>開始</span>
+        </button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="orange" id="statStreak">0</b><span>連續天數</span></div>
+      <div class="stat"><b class="green" id="statPlays">0</b><span>完成練習</span></div>
+      <div class="stat"><b id="statCodex">0</b><span>收集符號</span></div>
+    </div>
+    <div class="pad" data-install></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quiz" hidden aria-label="練習題目">
+    <div class="quiz-top">
+      <button type="button" class="icon-btn" id="quitBtn" aria-label="離開練習">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="count" id="count" aria-live="polite">1/5</span>
+    </div>
+    <div class="quiz-body">
+      <span class="tag" id="tag">暖身題</span>
+      <h2 class="question" id="questionTitle">按下這個，會發生什麼事？</h2>
+      <div class="glyph-card" id="glyph"></div>
+      <div class="options" id="options"></div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="result" hidden aria-labelledby="result-title">
+    <div class="hero result-hero">
+      <div class="flame" id="flame" aria-hidden="true">
+        <svg viewBox="0 0 64 80"><path class="fl-out" d="M32 4c4 14 22 22 22 44a22 22 0 0 1-44 0c0-10 5-17 10-22 1 7 4 11 8 12-2-14 0-24 4-34z"/><path class="fl-in" d="M32 40c2 7 11 11 11 21a11 11 0 0 1-22 0c0-5 3-9 6-11 1 4 2 5 4 6-1-6 0-11 1-16z"/></svg>
+      </div>
+      <h1 id="result-title" class="result-title">今天的火焰點亮了！</h1>
+      <p class="result-score"><span id="score">0</span> / 5 題答對</p>
+    </div>
+    <div class="pad">
+      <div class="card">
+        <h2 class="card-title">連續 <b class="orange" id="resStreak">1</b> 天</h2>
+        <div class="week" id="week" aria-label="這一週的練習"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">今天收集到的符號</h2>
+        <div class="collected" id="collected"></div>
+        <p class="muted" id="codexTotal"></p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-yellow" id="againBtn">再玩一次</button>
+        <a class="btn btn-white" href="../">認識 Dot</a>
+      </div>
+      <div data-install></div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK SHEET -->
+  <div class="sheet-backdrop" id="backdrop" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <h2 id="sheetTitle"></h2>
+    <p class="sheet-xp" id="sheetXp"></p>
+    <p class="sheet-text" id="sheetText"></p>
+    <button type="button" class="btn" id="nextBtn"></button>
+  </div>
+</div>
+
+<template id="installTpl">
+  <div class="install card" hidden>
+    <div class="install-ios" hidden>
+      <h2 class="card-title">把 Dot 加到主畫面</h2>
+      <p class="muted">像一般 App 一樣從桌面打開，沒有網路也能玩。</p>
+      <ol class="install-steps">
+        <li><span class="istep">1</span><span>點 Safari 下方的分享</span><span class="ic" data-g="share"></span></li>
+        <li><span class="istep">2</span><span>往下滑，點「加入主畫面」</span><span class="ic" data-g="add"></span></li>
+      </ol>
+    </div>
+    <div class="install-android" hidden>
+      <h2 class="card-title">把 Dot 裝到手機</h2>
+      <p class="muted">裝好後從桌面打開，沒有網路也能玩。</p>
+      <button type="button" class="btn btn-green install-btn">安裝到手機</button>
+    </div>
+    <div class="install-other" hidden>
+      <h2 class="card-title">把 Dot 加到主畫面</h2>
+      <p class="muted">點瀏覽器選單 <span class="ic" data-g="more"></span>，選「加入主畫面」或「安裝應用程式」。</p>
+    </div>
+  </div>
+</template>
+
+<script src="questions.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
