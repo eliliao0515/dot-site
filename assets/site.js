@@ -48,6 +48,21 @@
     });
   });
 
+  // demo video: play (muted) while on screen; never fights a user's pause; no autoplay with reduced motion
+  var vid = document.getElementById('demoVideo');
+  if (vid && !reduce && 'IntersectionObserver' in window) {
+    var userPaused = false, auto = false;
+    vid.addEventListener('pause', function () { if (!auto) userPaused = true; auto = false; });
+    vid.addEventListener('play', function () { userPaused = false; });
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+          if (!userPaused && vid.paused) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        } else if (!vid.paused) { auto = true; vid.pause(); }
+      });
+    }, { threshold: [0, 0.5] }).observe(vid);
+  }
+
   // site URL under the QR code
   var u = document.querySelector('[data-url]');
   if (u) u.textContent = location.origin + location.pathname.replace(/index\.html$/, '');

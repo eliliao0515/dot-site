@@ -13,4 +13,4 @@
 
 部署：`sh website/tools/deploy.sh "說明"`（會自動跑 build_data 和 stamp_sw）
 
-影片完成後：把 `index.html` 裡 `.video` 那個 div 換成註解中的 `<video>` 標籤，影片放 `assets/demo.mp4`。
+示範影片：`tools/make_video.py 原始錄影.mp4` 會剪輯並產生 `assets/demo.mp4`、`assets/demo-poster.jpg`（需要 ffmpeg、Pillow、qrcode）。剪輯點和字幕在檔案裡的 `CLIPS`。

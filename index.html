@@ -125,6 +125,8 @@ section{padding:72px 0 0}
 .video .vplay{width:84px;height:84px;border-radius:50%;background:var(--yellow);box-shadow:0 6px 0 var(--yellow-d);display:grid;place-items:center;margin:0 auto 12px}
 .video .vplay svg{width:34px;height:34px;color:var(--ink);margin-left:5px}
 .video p{font-weight:800;font-size:18px}
+video.video{display:block;width:100%;height:auto;object-fit:contain}
+.video-note{color:var(--ink2);font-size:17px;margin-top:10px;text-align:center}
 
 .todo{background:#FFF8DB;color:#6B5300;border-radius:8px;padding:0 6px;font-weight:800}
 
@@ -319,14 +321,12 @@ footer a{color:#fff}
     <div class="wrap">
       <span class="eyebrow">示範影片</span>
       <h2 class="sec-title reveal" id="video-title">看 Dot 怎麼用</h2>
-      <!-- 影片完成後：把下面整個 .video 換成
-           <video class="video" src="assets/demo.mp4" poster="assets/demo.jpg" controls playsinline preload="none"></video> -->
-      <div class="video reveal" role="img" aria-label="示範影片製作中">
-        <div>
-          <div class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></div>
-          <p>示範影片製作中 <span class="todo">[待補]</span></p>
-        </div>
-      </div>
+      <video class="video reveal" id="demoVideo" src="assets/demo.mp4" poster="assets/demo-poster.jpg"
+        controls muted playsinline loop preload="metadata" width="1920" height="1080"
+        aria-label="Dot 示範影片：每天 5 題、符號圖鑑、教室模式、設定與連續天數">
+        <a href="assets/demo.mp4">下載示範影片</a>
+      </video>
+      <p class="video-note">影片預設靜音，點喇叭可以開聲音。</p>
     </div>
   </section>
 
