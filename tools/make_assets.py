@@ -52,3 +52,27 @@ for key, name in SCREENS.items():
     im = im.crop((0, 0, 390, min(im.height, 844)))
     im.save(WEB / f"assets/screens/{key}.webp", "WEBP", quality=88, method=6)
 print("ok")
+
+
+# The UIR join screenshot predates the centred layout in ClassroomView.swift (JoinScreen):
+# title centred in the header, scanner + PIN block centred horizontally and vertically.
+def centred_join():
+    src = Image.open(ROOT / "UIR" / SCREENS["join"]).convert("RGB")
+    bg = src.getpixel((5, 800))
+    out = Image.new("RGB", (390, 844), bg)
+    out.paste(src.crop((0, 0, 390, 56)), (0, 0))                 # status-bar area
+    out.paste(src.crop((16, 56, 106, 108)), (16, 56))              # back pill
+    title = src.crop((110, 64, 206, 100))
+    out.paste(title, ((390 - title.width) // 2, 64))               # centred title
+    top, bottom = 122, 662                                         # scanner .. teacher link
+    block = src.crop((0, top, 390, bottom))
+    scanner = src.crop((16, top, 294, top + 276))
+    ImageDraw.Draw(block).rectangle([0, 0, 390, 276], fill=bg)
+    block.paste(scanner, ((390 - scanner.width) // 2, 0))
+    y = 108 + ((844 - 108) - block.height) // 2
+    out.paste(block, (0, y))
+    out.save(WEB / "assets/screens/join.webp", "WEBP", quality=88, method=6)
+
+
+centred_join()
+print("join centred")

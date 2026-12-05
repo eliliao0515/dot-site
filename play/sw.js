@@ -1,5 +1,5 @@
 /* Dot 試玩版 service worker: precache everything, serve cache-first so /play/ works offline. */
-var VERSION = 'dot-play-106557f92e';
+var VERSION = 'dot-play-7941bb94a8';
 var FILES = [
   './',
   './index.html',
